@@ -1,0 +1,12 @@
+$kind: http-request
+description: Run after Admin Login.
+url: "{{baseUrl}}/api/admin/users"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('API response check', function () {
+          pm.response.to.have.status(200);
+      });
+    language: text/javascript
+order: 8000

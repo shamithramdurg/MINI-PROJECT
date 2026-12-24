@@ -1,0 +1,13 @@
+$kind: http-request
+description: Run after User Login. Uses the saved login cookie.
+url: "{{baseUrl}}/api/auth/me"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('API response check', function () {
+          pm.response.to.have.status(200);
+          pm.expect(pm.response.json()).to.have.property('user');
+      });
+    language: text/javascript
+order: 3000

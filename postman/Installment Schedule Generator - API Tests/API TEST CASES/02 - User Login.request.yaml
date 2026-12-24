@@ -1,0 +1,22 @@
+$kind: http-request
+description: Enter your existing normal-user email and password in collection variables. Postman should save the isg_token cookie automatically.
+url: "{{baseUrl}}/api/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{userEmail}}",
+      "password": "{{userPassword}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('API response check', function () {
+          pm.response.to.have.status(200);
+          pm.expect(pm.response.json()).to.have.property('user');
+      });
+    language: text/javascript
+order: 2000

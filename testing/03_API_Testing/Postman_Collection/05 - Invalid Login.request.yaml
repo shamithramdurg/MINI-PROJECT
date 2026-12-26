@@ -1,0 +1,22 @@
+$kind: http-request
+description: Uses the existing user's email with a deliberately wrong password. Do not repeat excessively; login attempts are rate limited.
+url: "{{baseUrl}}/api/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{userEmail}}",
+      "password": "WrongPassword123!"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('API response check', function () {
+          pm.response.to.have.status(401);
+          pm.expect(pm.response.json()).to.have.property('error');
+      });
+    language: text/javascript
+order: 5000

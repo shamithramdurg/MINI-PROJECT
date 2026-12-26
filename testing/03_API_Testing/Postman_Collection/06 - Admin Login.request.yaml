@@ -1,0 +1,22 @@
+$kind: http-request
+description: Enter your existing admin email and password in collection variables. This replaces the saved login cookie with the admin cookie.
+url: "{{baseUrl}}/api/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{adminEmail}}",
+      "password": "{{adminPassword}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('API response check', function () {
+          pm.response.to.have.status(200);
+          pm.expect(pm.response.json()).to.have.property('user');
+      });
+    language: text/javascript
+order: 6000

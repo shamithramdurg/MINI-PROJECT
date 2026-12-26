@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Schedules - Installment Schedule Generator</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-require="user">
+
+<header class="navbar">
+
+    <div class="logo">
+        Installment Generator
+    </div>
+
+    <nav data-app-nav></nav>
+
+</header>
+
+<section class="dashboard">
+
+    <h1>Welcome, <span id="userName"></span></h1>
+
+    <p>
+        These are your loan schedules. You can view and print them.
+    </p>
+
+    <div class="table-container list-table">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Principal</th>
+                    <th>Interest Rate</th>
+                    <th>Tenure</th>
+                    <th>Frequency</th>
+                    <th>Installment</th>
+                    <th>Start Date</th>
+                    <th>View</th>
+                </tr>
+            </thead>
+
+            <tbody id="loanList"></tbody>
+
+        </table>
+
+    </div>
+
+    <p id="emptyState" class="empty-state" hidden>
+        No schedules yet. When an admin creates a loan schedule
+        for you, it will appear here.
+    </p>
+
+</section>
+
+<script src="js/calc.js"></script>
+<script src="js/store.js"></script>
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>

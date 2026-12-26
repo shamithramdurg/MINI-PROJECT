@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Registration - Installment Schedule Generator</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <div class="auth-box admin">
+
+            <span class="role-tag">Admin</span>
+
+            <h2>Create Admin Account</h2>
+
+            <p id="registerMessage" class="form-message" role="alert"></p>
+
+            <form id="registerForm" data-role="admin">
+
+                <!-- Full Name -->
+                <label for="name">
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required
+                >
+
+
+                <!-- Email -->
+                <label for="email">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+
+
+                <!-- Password -->
+                <label for="password">
+                    Password
+                </label>
+
+                <div class="password-field">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter password"
+                        autocomplete="new-password"
+                        required
+                    >
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        aria-label="Show password"
+                        aria-pressed="false">Show</button>
+                </div>
+
+                <ul class="pw-rules" id="pwRules" aria-label="Password rules">
+                    <li data-rule="length">At least 8 characters</li>
+                    <li data-rule="letter">A letter</li>
+                    <li data-rule="number">A number</li>
+                    <li data-rule="special">A special character, such as @ # $ !</li>
+                    <li data-rule="noSpace">No spaces</li>
+                </ul>
+
+
+                <!-- Confirm Password -->
+                <label for="confirmPassword">
+                    Confirm Password
+                </label>
+
+                <div class="password-field">
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        placeholder="Confirm your password"
+                        autocomplete="new-password"
+                        required
+                    >
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        aria-label="Show password"
+                        aria-pressed="false">Show</button>
+                </div>
+
+                <!-- Admin access code -->
+                <label for="adminCode">
+                    Admin Access Code
+                </label>
+
+                <input
+                    type="password"
+                    id="adminCode"
+                    name="adminCode"
+                    placeholder="Enter the admin access code"
+                    autocomplete="off"
+                    required
+                >
+
+
+                <!-- Register Button -->
+                <button
+                    type="submit"
+                    class="btn">
+                    Create admin account
+                </button>
+
+            </form>
+
+
+            <p>
+                Already have an account?
+                <a href="admin-login.html">Login</a>
+            </p>
+
+            <p>
+                <a href="register.html">User registration</a>
+                &nbsp;|&nbsp;
+                <a href="index.html">Back to Home</a>
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- JavaScript -->
+
+    <script src="js/calc.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+
+</body>
+
+</html>
